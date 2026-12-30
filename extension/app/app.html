@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tuner</title>
+    <link rel="icon" href="../icons/icon-32.png" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header class="dial">
+      <h1 class="wordmark">Tuner</h1>
+      <nav id="stations" class="presets" aria-label="Stations"></nav>
+      <div class="dial-tools">
+        <button id="refresh" type="button" class="quiet-button">Check for new videos</button>
+        <button id="manage" type="button" class="quiet-button">Stations and channels</button>
+      </div>
+    </header>
+
+    <main id="main" hidden>
+      <section class="stage" aria-label="Player">
+        <div class="screen">
+          <iframe
+            id="player"
+            title="Video player"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div id="now" class="now"></div>
+      </section>
+
+      <aside class="queue" aria-label="Videos">
+        <div id="queue-head" class="queue-head"></div>
+        <ol id="list" class="list"></ol>
+        <div id="list-foot" class="list-foot"></div>
+      </aside>
+    </main>
+
+    <section id="welcome" class="welcome" hidden>
+      <h2>Nothing tuned in yet</h2>
+      <p>
+        Open a channel or a video on YouTube, then click the Tuner icon in your toolbar to add that channel to a
+        station. A station is a theme you choose, like Woodworking or Jazz, and it plays only the channels you put on
+        it.
+      </p>
+      <p>You can also paste a channel address here.</p>
+      <form class="add-channel" data-form="add-channel">
+        <label>
+          <span>Channel or video address</span>
+          <input name="url" type="text" placeholder="youtube.com/@channel" autocomplete="off" required />
+        </label>
+        <label>
+          <span>Station</span>
+          <input name="station" type="text" list="station-names" placeholder="Woodworking" autocomplete="off" required />
+        </label>
+        <button type="submit" class="solid-button">Add channel</button>
+        <p class="form-note" role="status"></p>
+      </form>
+    </section>
+
+    <dialog id="manage-dialog" aria-labelledby="manage-title">
+      <form method="dialog" class="dialog-head">
+        <h2 id="manage-title">Stations and channels</h2>
+        <button type="submit" class="quiet-button">Close</button>
+      </form>
+      <div class="manage-body">
+        <form class="add-channel" data-form="add-channel">
+          <label>
+            <span>Channel or video address</span>
+            <input name="url" type="text" placeholder="youtube.com/@channel" autocomplete="off" required />
+          </label>
+          <label>
+            <span>Station</span>
+            <input name="station" type="text" list="station-names" placeholder="Pick or name a station" autocomplete="off" required />
+          </label>
+          <button type="submit" class="solid-button">Add channel</button>
+          <p class="form-note" role="status"></p>
+        </form>
+
+        <div id="manage-stations" class="manage-stations"></div>
+
+        <form class="add-station" data-form="add-station">
+          <label>
+            <span>New station</span>
+            <input name="name" type="text" placeholder="Station name" maxlength="40" autocomplete="off" required />
+          </label>
+          <button type="submit" class="quiet-button">Add station</button>
+        </form>
+
+        <section class="m-settings">
+          <h3>Settings</h3>
+          <label class="check"><input type="checkbox" data-setting="autoplayNext" /> Play the next video when one ends</label>
+          <label class="check"><input type="checkbox" data-setting="hideWatched" /> Hide watched videos</label>
+          <label class="check"
+            ><input type="checkbox" data-setting="quietYouTube" /> Hide the home feed, Shorts and recommendations on
+            youtube.com</label
+          >
+        </section>
+
+        <section class="m-backup">
+          <h3>Backup</h3>
+          <p>Your stations, channels and watch history are stored only in this browser.</p>
+          <button type="button" class="quiet-button" data-act="export">Export a backup</button>
+          <label class="quiet-button file-button"
+            >Import a backup<input type="file" accept="application/json,.json" data-act="import"
+          /></label>
+          <p class="form-note" role="status"></p>
+        </section>
+      </div>
+    </dialog>
+
+    <datalist id="station-names"></datalist>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

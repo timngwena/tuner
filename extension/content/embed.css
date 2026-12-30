@@ -1,0 +1,17 @@
+/* Suggestions YouTube draws inside its embedded player. */
+html[data-tuner-embed] .ytp-endscreen-content,
+html[data-tuner-embed] .ytp-endscreen-previous,
+html[data-tuner-embed] .ytp-endscreen-next,
+html[data-tuner-embed] .ytp-ce-element,
+html[data-tuner-embed] .ytp-pause-overlay,
+html[data-tuner-embed] .ytp-pause-overlay-container,
+html[data-tuner-embed] .ytp-suggestion-set,
+html[data-tuner-embed] .ytp-videowall-still,
+html[data-tuner-embed] .ytp-fullscreen-grid,
+html[data-tuner-embed] .ytp-fullscreen-grid-stills-container,
+html[data-tuner-embed] .ytp-modern-videowall-still,
+html[data-tuner-embed] .ytp-autonav-endscreen-upnext-container,
+html[data-tuner-embed] .ytp-cards-teaser,
+html[data-tuner-embed] .ytp-cards-button {
+  display: none !important;
+}

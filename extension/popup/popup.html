@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tuner</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Tuner</h1>
+      <button id="open" type="button" class="quiet-button">Open player</button>
+    </header>
+
+    <p id="status" role="status">Looking for a channel on this page…</p>
+
+    <form id="add" hidden>
+      <div class="channel">
+        <img id="avatar" alt="" width="44" height="44" />
+        <div>
+          <strong id="title"></strong>
+          <span id="where"></span>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Station</legend>
+        <div id="stations" class="stations"></div>
+        <label class="new-station">
+          <span>Or a new station</span>
+          <input id="new-station" type="text" placeholder="Woodworking" maxlength="40" autocomplete="off" />
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button id="save" type="submit" class="solid-button">Add channel</button>
+        <button id="remove" type="button" class="quiet-button" hidden>Remove</button>
+      </div>
+    </form>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

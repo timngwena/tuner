@@ -1,0 +1,66 @@
+/* Applied to youtube.com when "Hide the home feed, Shorts and recommendations"
+   is on. Search, channel pages, subscriptions and playlists are untouched. */
+
+/* Home feed */
+html[data-tuner-quiet] ytd-browse[page-subtype='home'] ytd-rich-grid-renderer,
+html[data-tuner-quiet] ytd-browse[page-subtype='home'] #contents.ytd-rich-grid-renderer,
+html[data-tuner-quiet] ytd-browse[page-subtype='home'] ytd-feed-filter-chip-bar-renderer {
+  display: none !important;
+}
+
+/* Recommendations beside and after a video */
+html[data-tuner-quiet] ytd-watch-flexy #related,
+html[data-tuner-quiet] ytd-watch-next-secondary-results-renderer,
+html[data-tuner-quiet] ytd-watch-flexy ytd-reel-shelf-renderer,
+html[data-tuner-quiet] .ytp-endscreen-content,
+html[data-tuner-quiet] .ytp-ce-element,
+html[data-tuner-quiet] .ytp-suggestion-set,
+html[data-tuner-quiet] .ytp-videowall-still,
+html[data-tuner-quiet] .ytp-fullscreen-grid,
+html[data-tuner-quiet] .ytp-fullscreen-grid-stills-container,
+html[data-tuner-quiet] .ytp-modern-videowall-still,
+html[data-tuner-quiet] .ytp-autonav-endscreen-upnext-container {
+  display: none !important;
+}
+
+/* Shorts shelves and the Shorts entry in the sidebar */
+html[data-tuner-quiet] ytd-reel-shelf-renderer,
+html[data-tuner-quiet] ytd-rich-shelf-renderer[is-shorts],
+html[data-tuner-quiet] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-tuner-quiet] ytd-guide-entry-renderer:has(a[title='Shorts']),
+html[data-tuner-quiet] ytd-mini-guide-entry-renderer:has(a[title='Shorts']) {
+  display: none !important;
+}
+
+/* The note on the emptied home page */
+#tuner-home-card {
+  display: none;
+}
+html[data-tuner-quiet][data-tuner-home] #tuner-home-card {
+  position: fixed;
+  top: 96px;
+  left: 50%;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px 12px 18px;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  background: #0f1a24;
+  color: #e9eef2;
+  font: 500 14px/1.4 system-ui, sans-serif;
+}
+#tuner-home-card p {
+  margin: 0;
+}
+#tuner-home-card button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #e9eef2;
+  color: #0f1a24;
+  font: 600 13.5px/1 system-ui, sans-serif;
+  cursor: pointer;
+}

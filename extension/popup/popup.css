@@ -1,0 +1,196 @@
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('../fonts/big-shoulders-display.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('../fonts/schibsted-grotesk.woff2') format('woff2');
+  font-weight: 400 900;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #0f1a24;
+  --panel: #172533;
+  --line: #2e4155;
+  --text: #e9eef2;
+  --soft: #a3b4c3;
+  --faint: #7d91a3;
+  --on-color: #0f1a24;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ink: #e6ebef;
+    --panel: #f3f6f8;
+    --line: #c3cdd6;
+    --text: #12202c;
+    --soft: #485b6c;
+    --faint: #66798b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 340px;
+  margin: 0;
+  padding: 16px;
+  background: var(--ink);
+  color: var(--text);
+  font: 400 14px/1.45 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0;
+  font: 800 26px/1 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+
+.quiet-button,
+.solid-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.quiet-button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--soft);
+}
+.quiet-button:hover {
+  border-color: var(--faint);
+  color: var(--text);
+}
+.solid-button {
+  border: 0;
+  background: var(--text);
+  color: var(--ink);
+}
+
+#status {
+  margin: 0 0 4px;
+  color: var(--soft);
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.channel img {
+  border-radius: 50%;
+  background: var(--panel);
+}
+.channel strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.channel span {
+  color: var(--faint);
+  font-size: 13px;
+}
+
+fieldset {
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.station {
+  position: relative;
+  cursor: pointer;
+}
+.station input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.station span {
+  display: block;
+  padding: 6px 11px;
+  border-top: 4px solid var(--c);
+  background: var(--panel);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.station input:checked + span {
+  background: var(--c);
+  color: var(--on-color);
+}
+.station input:focus-visible + span {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.new-station {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.new-station input {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  font-weight: 400;
+}
+.new-station input::placeholder {
+  color: var(--faint);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
